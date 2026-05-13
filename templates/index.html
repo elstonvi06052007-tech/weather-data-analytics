@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Data Analytics Dashboard</title>
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons (weather-themed UI) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <!-- Atmospheric background layers -->
+    <div class="weather-bg" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+    <!-- Primary navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top main-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}#home">
+          <i class="bi bi-cloud-lightning-rain-fill text-info"></i>
+          AeroMetrics
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="{{ url_for('index') }}#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#weather-analytics">Weather Analytics</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#forecast">Forecast</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('index') }}#climate-trends">Climate Trends</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-nav-cta" href="{{ url_for('login') }}">Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero: headline, CTAs, animated weather background -->
+    <header id="home" class="hero-section">
+      <div class="hero-rain" aria-hidden="true"></div>
+      <div class="hero-gradient-overlay"></div>
+      <i class="bi bi-cloud-sun floating-icon" aria-hidden="true"></i>
+      <i class="bi bi-wind floating-icon" aria-hidden="true"></i>
+      <i class="bi bi-cloud-rain floating-icon" aria-hidden="true"></i>
+      <i class="bi bi-snow2 floating-icon" aria-hidden="true"></i>
+
+      <div class="container hero-content">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-10 col-xl-9">
+            <div class="hero-badge reveal">
+              <i class="bi bi-activity"></i> Live intelligence layer
+            </div>
+            <h1 class="display-title display-3 mb-3 reveal">
+              <span class="text-gradient">Weather Data Analytics</span><br />
+              Dashboard
+            </h1>
+            <p class="lead text-muted mb-4 px-md-4 reveal">
+              Analyze real-time weather patterns, climate trends, and forecasting insights using data
+              analytics.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 reveal">
+              <a class="btn btn-gradient btn-lg" href="{{ url_for('dashboard') }}">
+                <i class="bi bi-speedometer2 me-2"></i>Explore Dashboard
+              </a>
+              <a class="btn btn-outline-glass btn-lg" href="{{ url_for('login') }}">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+              </a>
+            </div>
+            <div class="row g-4 mt-5 pt-lg-3">
+              <div class="col-6 col-md-3 reveal">
+                <div class="glass glass--sm p-3">
+                  <div class="counter h3 mb-0 text-info" data-target="48" data-suffix="M+">0</div>
+                  <small class="text-muted">Data points / day</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3 reveal">
+                <div class="glass glass--sm p-3">
+                  <div class="counter h3 mb-0 text-info" data-target="120" data-suffix="">0</div>
+                  <small class="text-muted">Global regions</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3 reveal">
+                <div class="glass glass--sm p-3">
+                  <div class="counter h3 mb-0 text-info" data-target="99.2" data-suffix="%">0</div>
+                  <small class="text-muted">Uptime SLA</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3 reveal">
+                <div class="glass glass--sm p-3">
+                  <div class="counter h3 mb-0 text-info" data-target="24" data-suffix="/7">0</div>
+                  <small class="text-muted">Monitoring</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Feature cards: core platform capabilities -->
+    <section id="features" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title reveal">Platform capabilities</h2>
+          <p class="section-sub reveal">
+            Enterprise-grade modules for observation, prediction, and environmental intelligence —
+            presented with a unified analytics experience.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass feature-card h-100">
+              <div class="icon-wrap"><i class="bi bi-broadcast"></i></div>
+              <h3 class="h5 mb-2">Real-Time Weather Tracking</h3>
+              <p class="text-muted small mb-0">
+                Stream ingest from sensors and APIs with low-latency dashboards for operations teams.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass feature-card h-100">
+              <div class="icon-wrap"><i class="bi bi-thermometer-half"></i></div>
+              <h3 class="h5 mb-2">Temperature Analytics</h3>
+              <p class="text-muted small mb-0">
+                Heatmaps, anomaly detection, and rolling aggregates for seasonal comparisons.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass feature-card h-100">
+              <div class="icon-wrap"><i class="bi bi-cloud-rain-heavy"></i></div>
+              <h3 class="h5 mb-2">Rainfall Prediction</h3>
+              <p class="text-muted small mb-0">
+                Probabilistic precipitation windows with confidence bands for planning workflows.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass feature-card h-100">
+              <div class="icon-wrap"><i class="bi bi-flower1"></i></div>
+              <h3 class="h5 mb-2">Air Quality Monitoring</h3>
+              <p class="text-muted small mb-0">
+                AQI fusion layers with alerts when thresholds breach policy limits.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass feature-card h-100">
+              <div class="icon-wrap"><i class="bi bi-graph-up-arrow"></i></div>
+              <h3 class="h5 mb-2">Climate Trend Analysis</h3>
+              <p class="text-muted small mb-0">
+                Long-horizon signals, moving averages, and scenario overlays for research narratives.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="glass feature-card h-100">
+              <div class="icon-wrap"><i class="bi bi-wind"></i></div>
+              <h3 class="h5 mb-2">Wind Speed Insights</h3>
+              <p class="text-muted small mb-0">
+                Vector summaries, gust tracking, and corridor risk scoring for logistics.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics preview: placeholder charts & visualization cards -->
+    <section id="weather-analytics" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title reveal">Analytics workspace</h2>
+          <p class="section-sub reveal">
+            Interactive visualization cards (demo placeholders) mirroring a production control room.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-8 reveal">
+            <div class="glass chart-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="chart-placeholder-title">Temperature trend (24h)</span>
+                <span class="badge text-bg-info bg-opacity-25 text-info border border-info border-opacity-25"
+                  >Live demo</span
+                >
+              </div>
+              <svg class="spark-line" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" style="stop-color: rgb(34, 211, 238); stop-opacity: 0.5" />
+                    <stop offset="100%" style="stop-color: rgb(59, 130, 246); stop-opacity: 0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0,90 Q40,85 80,70 T160,50 T240,65 T320,40 T400,55 L400,120 L0,120 Z"
+                  fill="url(#lg)"
+                />
+                <path
+                  d="M0,90 Q40,85 80,70 T160,50 T240,65 T320,40 T400,55"
+                  fill="none"
+                  stroke="rgb(125, 211, 252)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div class="row text-center small text-muted g-0 mt-2">
+                <div class="col">00:00</div>
+                <div class="col">06:00</div>
+                <div class="col">12:00</div>
+                <div class="col">18:00</div>
+                <div class="col">24:00</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 reveal">
+            <div class="glass chart-card h-100 text-center">
+              <span class="chart-placeholder-title d-block text-start">Humidity analytics</span>
+              <div class="humidity-ring my-3"><span>72%</span></div>
+              <p class="text-muted small mb-0">Rolling 6h average vs. seasonal baseline (sample).</p>
+            </div>
+          </div>
+          <div class="col-lg-6 reveal">
+            <div class="glass chart-card h-100">
+              <span class="chart-placeholder-title">Rainfall distribution (mm)</span>
+              <div class="bar-chart mt-2">
+                <div class="bar-chart__bar" data-height="45"></div>
+                <div class="bar-chart__bar" data-height="72"></div>
+                <div class="bar-chart__bar" data-height="55"></div>
+                <div class="bar-chart__bar" data-height="90"></div>
+                <div class="bar-chart__bar" data-height="38"></div>
+                <div class="bar-chart__bar" data-height="62"></div>
+                <div class="bar-chart__bar" data-height="48"></div>
+              </div>
+              <div class="d-flex justify-content-between small text-muted mt-2 px-1">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span
+                ><span>Sat</span><span>Sun</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 reveal">
+            <div class="glass chart-card h-100">
+              <span class="chart-placeholder-title">Condition mix (sample)</span>
+              <div class="pie-placeholder my-4"></div>
+              <div class="d-flex flex-wrap justify-content-center gap-3 small">
+                <span><i class="bi bi-circle-fill text-info me-1"></i>Clear</span>
+                <span><i class="bi bi-circle-fill text-primary me-1"></i>Cloud</span>
+                <span><i class="bi bi-circle-fill text-success me-1"></i>Precip</span>
+                <span><i class="bi bi-circle-fill text-secondary me-1"></i>Other</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forecast placeholders -->
+    <section id="forecast" class="py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5 reveal">
+            <h2 class="section-title">Forecast horizon</h2>
+            <p class="text-muted">
+              Short- and medium-term projections with ensemble spreads — UI placeholders for thesis
+              demonstration.
+            </p>
+            <ul class="list-unstyled text-muted small">
+              <li class="mb-2"><i class="bi bi-check2-circle text-info me-2"></i>72h nowcast ribbon</li>
+              <li class="mb-2"><i class="bi bi-check2-circle text-info me-2"></i>10-day trajectory cards</li>
+              <li><i class="bi bi-check2-circle text-info me-2"></i>Alerting hooks (demo)</li>
+            </ul>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="glass p-4">
+              <div class="row g-3">
+                <div class="col-sm-4">
+                  <div class="glass glass--sm p-3 text-center">
+                    <div class="text-warning h4 mb-0"><i class="bi bi-sun-fill"></i></div>
+                    <div class="fw-bold mt-2">+32°C</div>
+                    <small class="text-muted">Today</small>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="glass glass--sm p-3 text-center">
+                    <div class="text-info h4 mb-0"><i class="bi bi-cloud-sun-fill"></i></div>
+                    <div class="fw-bold mt-2">+29°C</div>
+                    <small class="text-muted">Tomorrow</small>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="glass glass--sm p-3 text-center">
+                    <div class="text-primary h4 mb-0"><i class="bi bi-cloud-drizzle-fill"></i></div>
+                    <div class="fw-bold mt-2">+27°C</div>
+                    <small class="text-muted">+2 days</small>
+                  </div>
+                </div>
+              </div>
+              <p class="text-muted small mt-3 mb-0 text-center">
+                Forecast values are static samples for layout and storytelling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Climate trends narrative block -->
+    <section id="climate-trends" class="py-5 mb-4">
+      <div class="container">
+        <div class="glass p-4 p-lg-5 reveal">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <h2 class="section-title mb-3">Climate trends narrative</h2>
+              <p class="text-muted mb-0">
+                Layer decadal indicators, anomaly dashboards, and policy KPIs in one glass workspace. This
+                section showcases spacing, typography, and premium SaaS polish suitable for academic
+                presentation — connect your own datasets via Flask APIs when ready.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+              <a class="btn btn-gradient" href="{{ url_for('dashboard') }}">Open operations view</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Site footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-cloud-lightning-rain-fill text-info fs-4"></i>
+              <span class="fw-bold" style="font-family: var(--font-display, sans-serif)">AeroMetrics</span>
+            </div>
+            <p class="text-muted small">
+              Weather Data Analytics — a Flask + Bootstrap demonstration for modern environmental
+              intelligence UIs.
+            </p>
+            <div class="social pt-2">
+              <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6 text-uppercase text-muted mb-3">Quick links</h3>
+            <ul class="list-unstyled small">
+              <li class="mb-2"><a href="{{ url_for('index') }}#features">Capabilities</a></li>
+              <li class="mb-2"><a href="{{ url_for('index') }}#weather-analytics">Analytics</a></li>
+              <li class="mb-2"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+              <li><a href="{{ url_for('signup') }}">Create account</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h3 class="h6 text-uppercase text-muted mb-3">Resources</h3>
+            <ul class="list-unstyled small">
+              <li class="mb-2"><a href="#">Documentation</a></li>
+              <li class="mb-2"><a href="#">API status</a></li>
+              <li class="mb-2"><a href="#">Privacy</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <hr class="border-secondary border-opacity-25 my-4" />
+        <p class="text-center text-muted small mb-0">
+          &copy; 2026 AeroMetrics Analytics Lab. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

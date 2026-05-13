@@ -1,0 +1,412 @@
+/*
+ * Light SaaS dashboard shell (reference layout).
+ * Scoped under .wa-app so marketing pages keep the dark theme in style.css.
+ */
+
+:root {
+  --wa-sidebar-bg: #0b1736;
+  --wa-sidebar-active: #1d4ed8;
+  --wa-body: #f4f6f9;
+  --wa-card: #ffffff;
+  --wa-border: #e8ecf1;
+  --wa-text: #1e293b;
+  --wa-muted: #64748b;
+  --wa-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --wa-radius: 14px;
+  --wa-topbar-h: 64px;
+  --wa-sidebar-w: 260px;
+}
+
+.wa-app {
+  min-height: 100vh;
+  display: flex;
+  background: var(--wa-body);
+  color: var(--wa-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Fixed sidebar (always visible on desktop) ---- */
+.wa-sidebar {
+  width: var(--wa-sidebar-w);
+  flex-shrink: 0;
+  background: var(--wa-sidebar-bg);
+  color: #e2e8f0;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  z-index: 1040;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+}
+
+.wa-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.25rem 1.25rem 1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wa-sidebar__brand i {
+  font-size: 1.5rem;
+  color: #38bdf8;
+}
+
+.wa-sidebar__nav {
+  flex: 1;
+  padding: 1rem 0.75rem;
+  overflow-y: auto;
+}
+
+.wa-sidebar__nav .nav-link {
+  color: rgba(226, 232, 240, 0.75);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wa-sidebar__nav .nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.wa-sidebar__nav .nav-link.active {
+  color: #fff;
+  background: var(--wa-sidebar-active);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+}
+
+.wa-sidebar__nav .nav-link.wa-nav-logout {
+  color: rgba(252, 165, 165, 0.95);
+  margin-top: 0.25rem;
+}
+
+.wa-sidebar__nav .nav-link.wa-nav-logout:hover {
+  color: #fff;
+  background: rgba(220, 38, 38, 0.35);
+}
+
+.wa-sidebar__upgrade {
+  margin: 1rem;
+  padding: 1rem;
+  border-radius: var(--wa-radius);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.15));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wa-sidebar__upgrade .btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* ---- Main column ---- */
+.wa-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wa-topbar {
+  height: var(--wa-topbar-h);
+  background: var(--wa-card);
+  border-bottom: 1px solid var(--wa-border);
+  display: flex;
+  align-items: center;
+  padding: 0 1.25rem;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+.wa-topbar__search {
+  flex: 1;
+  max-width: 420px;
+  position: relative;
+}
+
+.wa-topbar__search i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--wa-muted);
+  font-size: 0.95rem;
+}
+
+.wa-topbar__search input {
+  width: 100%;
+  padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+  border: 1px solid var(--wa-border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: #f8fafc;
+}
+
+.wa-topbar__search input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.wa-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wa-user__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.wa-main {
+  padding: 1.5rem 1.5rem 2.5rem;
+  flex: 1;
+}
+
+.wa-flash {
+  border-radius: 10px;
+  border: none;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 1200px) {
+  .wa-main {
+    padding: 1.75rem 2rem 2.5rem;
+  }
+}
+
+/* KPI cards */
+.wa-card {
+  background: var(--wa-card);
+  border-radius: var(--wa-radius);
+  border: 1px solid var(--wa-border);
+  box-shadow: var(--wa-shadow);
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.wa-card:hover {
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.wa-kpi__label {
+  font-size: 0.8rem;
+  color: var(--wa-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wa-kpi__value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.wa-kpi__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.wa-spark {
+  height: 52px;
+  margin: 0.35rem 0 0.25rem;
+  position: relative;
+}
+
+.wa-chart-card {
+  background: var(--wa-card);
+  border-radius: var(--wa-radius);
+  border: 1px solid var(--wa-border);
+  box-shadow: var(--wa-shadow);
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+}
+
+.wa-chart-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.wa-chart-card__title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.wa-chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.wa-chart-wrap--sm {
+  height: 220px;
+}
+
+/* Heatmap table */
+.wa-heat-wrap {
+  overflow-x: auto;
+}
+
+.wa-heat {
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 0.72rem;
+  width: 100%;
+  min-width: 520px;
+}
+
+.wa-heat th,
+.wa-heat td {
+  text-align: center;
+  padding: 0.35rem 0.25rem;
+  border-radius: 6px;
+}
+
+.wa-heat th {
+  color: var(--wa-muted);
+  font-weight: 600;
+  background: transparent;
+}
+
+.wa-heat td {
+  font-weight: 600;
+  color: #0f172a;
+  min-width: 2.5rem;
+}
+
+.wa-heat-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--wa-muted);
+  margin-top: 0.5rem;
+}
+
+.wa-heat-scale__bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #bfdbfe, #f97316, #b91c1c);
+}
+
+/* Gauge center overlay */
+.wa-gauge {
+  position: relative;
+  height: 200px;
+}
+
+.wa-gauge__center {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.wa-gauge__center strong {
+  font-size: 1.75rem;
+  display: block;
+  color: var(--wa-text);
+}
+
+/* Table */
+.wa-table-wrap {
+  overflow-x: auto;
+}
+
+.wa-table {
+  font-size: 0.875rem;
+}
+
+.wa-table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--wa-muted);
+  font-weight: 700;
+  border-bottom-width: 1px;
+}
+
+/* Mobile: sidebar off-canvas */
+.wa-sidebar-toggle {
+  display: none;
+  border: none;
+  background: #f1f5f9;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.wa-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1035;
+}
+
+.wa-backdrop.show {
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .wa-sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .wa-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .wa-sidebar.wa-sidebar--open {
+    transform: translateX(0);
+  }
+}
